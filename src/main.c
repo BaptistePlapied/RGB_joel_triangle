@@ -6,8 +6,8 @@
 #include <string.h>
 #include <unistd.h>
 
-// j'ai fais ce code après avoir vu la vidéo de
-// @Tsoding ça m'a donné envie de m'y pencher
+// I wrote this code after watching a video by
+// @Tsoding; it made me want to look into it
 
 typedef struct rgb {
     uint8_t r;
@@ -23,7 +23,7 @@ typedef struct rgb {
     (rgb) { .r = (r1), .g = (g1), .b = (b1) }
 
 
-// getting the position of point in a RGB triangle
+// getting the position of point in a RGB based triangle
 //
 //          C1^
 //           /|\
@@ -77,9 +77,9 @@ typedef struct rgb {
 //
 // we finally obtain the vector u :
 //
-//      (u1)   ( ((y2 - y3) * (x - x3) - (x2 - x3) * (y - y3)) /
+//      (u1)   ( ((y2 - y3) * (x  - x3) - (x2 - x3) * (y  - y3))/
 //               ((x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3)) )
-//  u = (u2) = ( ((x1 - x3) * (y - y3) - (y1 - y3) * (x - x3)) /
+//  u = (u2) = ( ((x1 - x3) * (y  - y3) - (y1 - y3) * (x  - x3))/
 //               ((x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3)) )
 //      (u3)   ( 1 - u1 - u2 )
 
@@ -142,7 +142,7 @@ bool render_img_triangle(info_gif info) {
 
         angle += da;
 
-        // très bourrin mais ça suffit
+        // this will do, surely...
         float det = ((x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3));
         for (float y = 0; y < H; y++) {
             for (float x = 0; x < W; x++) {
@@ -230,7 +230,7 @@ int main(int argc, char **argv) {
 
         angle += 0.025;
 
-        // très bourrin mais ça suffit
+        // this will do, surely...
         for (float y = 0; y < H; y++) {
             for (float x = 0; x < W; x++) {
                 float det = ((x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3));
