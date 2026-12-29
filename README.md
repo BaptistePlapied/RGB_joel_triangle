@@ -92,4 +92,4 @@ No license. Who would even want to reuse this, and what could possibly go wrong?
 ![stare](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Tom_Lea_-_2000_Yard_Stare.jpg/330px-Tom_Lea_-_2000_Yard_Stare.jpg)
 
 > [!NOTE]
-> Do what ever you want with this, but I'm no guarantor.
+> Do whatever you want with it, but I'm no guarantor.
