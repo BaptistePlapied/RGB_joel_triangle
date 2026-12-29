@@ -23,7 +23,7 @@ typedef struct rgb {
     (rgb) { .r = (r1), .g = (g1), .b = (b1) }
 
 
-// getting the triangle the the position on the RGB triangle
+// getting the position of point in a RGB triangle
 //
 //          C1^
 //           /|\
@@ -37,7 +37,7 @@ typedef struct rgb {
 //   //_______________"\
 //  C2                 C3
 //
-// on en déduit les relations suivantes :
+// we can deduce the following relationship :
 //
 //     | u1 + u2 + u3 = 1
 //     \ C1*u1 + C2*u2 + C3*u3 = P
@@ -46,7 +46,7 @@ typedef struct rgb {
 //     | x1*u1 + x2*u2 + x3*u3 = x
 //     \ y1*u1 + y2*u2 + y3*u3 = y
 //
-// mais on sait que u3 = 1 - u1 - u2
+// but we know that : u3 = 1 - u1 - u2
 //
 // <=> | x1*u1 + x2*u2 + x3 - x3*u1 - x3*u2 = x
 //     \ y1*u1 + y2*u2 + y3 - y3*u1 - y3*u2 = y
@@ -54,19 +54,19 @@ typedef struct rgb {
 // <=> | u1*(x1 - x3) + u2*(x2 - x3)  = x - x3
 //     \ u1*(y1 - y3) + u2*(y2 - y3)  = y - y3
 //
-// on peut réécrire ça sous forme matricielle :
+// we can also write it in its matrix form :
 //      Au = b
 //   (x1 - x3  x2 - x3) *  (u1) = (x - x3)
 //   (y1 - y3  y2 - y3)    (u2)   (y - y3)
 //
-// on peut résoudre ça par inversion de matrice :
+// next, we solve it using the inverse matrix :
 //      A^{-1}Au = A^{-1}b
 //  <=> u = A^{-1}b
 //
-// où A^{-1} est de la forme  :  (d -b)
-//                               (-c a)
-//                               ——————
-//                               det(A)
+// where A^{-1} is :  (d -b)
+//                    (-c a)
+//                    ——————
+//                    det(A)
 //
 // det(A) = (x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3)
 //
@@ -75,7 +75,7 @@ typedef struct rgb {
 //            ————————————————————————————————
 //      (x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3)
 //
-// on obtient finalament le vecteur u :
+// we finally obtain the vector u :
 //
 //      (u1)   ( ((y2 - y3) * (x - x3) - (x2 - x3) * (y - y3)) /
 //               ((x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3)) )
@@ -183,14 +183,18 @@ bool render_img_triangle(info_gif info) {
 
 int main(int argc, char **argv) {
     bool gif_mode = false;
-    const int W = 40;
-    const int H = 30;
-    float radius = 13;
+    const int W = 80;
+    const int H = 50;
+    float radius = 70;
 
-    // RGB value
-    rgb clr_1 = defRGB(255, 0, 255);
-    rgb clr_2 = defRGB(255, 255, 0);
-    rgb clr_3 = defRGB(0, 255, 255);
+    // base RGB value
+    /* rgb clr_1 = defRGB(255, 0, 0); */
+    /* rgb clr_2 = defRGB(0, 255, 0); */
+    /* rgb clr_3 = defRGB(0, 0, 255); */
+
+    rgb clr_1 = defRGB(198, 77 , 20 );
+    rgb clr_2 = defRGB(90 , 14 , 65 );
+    rgb clr_3 = defRGB(93 , 197, 235);
     
     if (argc > 1 && strcmp(argv[1],"--gif") == 0){
         info_gif info = (info_gif){

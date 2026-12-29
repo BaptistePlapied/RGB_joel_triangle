@@ -6,6 +6,7 @@ The project features two rendering modes:
 
 - **Terminal rendering:** Displays a rotating RGB triangle directly in the terminal using ANSI 24-bit colors.
 - **GIF generation:** Generates individual PPM frames in C and combines them into an animated GIF using ImageMagick.
+- **WEBP generation** : Generates a better result than GIF with 24-bit colors instead of 8-bit.
 
 Inspired by [Tsoding](https://www.youtube.com/@Tsoding).
 
@@ -13,7 +14,11 @@ Inspired by [Tsoding](https://www.youtube.com/@Tsoding).
 
 ### GIF
 
-![RGB Triangle](triangle.gif)
+![RGB Triangle with gif](triangle.gif)
+
+### WEBP
+
+![RGB Triangle with webp](triangle.webp)
 
 ## Requirements
 
@@ -44,6 +49,14 @@ make gif
 ```
 
 The generated GIF will be saved as `triangle.gif`.
+
+### WEBP generation
+
+```bash
+make webp
+```
+
+The generated WEBP will be saved as `triangle.webp`.
 
 ## Customization
 
@@ -84,7 +97,7 @@ This project explores:
 - **Color interpolation:** Blending the RGB values of the three vertices.
 - **ANSI escape sequences:** Rendering true-color graphics in the terminal.
 - **PPM image format:** Generating image frames directly from C.
-- **GIF generation:** Combining the generated frames into an animation using ImageMagick.
+- **GIF and WEBP generation:** Combining the generated frames into an animation using ImageMagick.
 
 ## License
 

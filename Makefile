@@ -2,7 +2,6 @@
 CC = gcc
 CFLAGS =   -Wall -g 
 delay = 6
-output = triangle.gif
 
 # Directories
 SRC_DIR = src
@@ -20,6 +19,8 @@ ASMS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR_BIN)/%.s, $(SRCS))
 
 # Output executable
 TARGET = $(BUILD_DIR)/program
+output = triangle
+PALETTE = palette.png
 
 # Default target (build the program and generate assembly files)
 all: $(TARGET) $(ASMS)
@@ -52,21 +53,48 @@ tags:
 run: $(TARGET)
 	./$(TARGET)
 
-.PHONY: gif clear_gif
-
-gif: $(TARGET)
-	$(MAKE) clear_gif
+# Generate PPM frames
+frames: $(TARGET)
+	rm -f $(FRAMES_DIR)/*.ppm
 	mkdir -p $(FRAMES_DIR)
 	./$(TARGET) --gif
-	magick -delay $(delay) -loop 0 $(FRAMES_DIR)/*.ppm $(output)
+
+# Generate global palette
+$(PALETTE): frames
+	rm -f $(PALETTE)
+	magick $(FRAMES_DIR)/*001.ppm \
+		-append \
+		-colors 256 \
+		$(PALETTE)
+
+# Generate GIF
+gif: $(PALETTE)
+	rm -f $(output).gif
+	magick -delay $(delay) -loop 0 \
+		$(FRAMES_DIR)/*.ppm \
+		+dither \
+		-remap $(PALETTE) \
+		$(output).gif
+
+webp: frames
+	rm -f $(output).webp
+	magick -delay $(delay) -loop 0 \
+		$(FRAMES_DIR)/*.ppm \
+		-define webp:lossless=true \
+		$(output).webp
+
+# Explicitly callable cleanup
+clear_pics:
+	rm -f $(FRAMES_DIR)/*.ppm 
+	rm -f $(output).*
+	rm -f $(PALETTE)
+
+.PHONY: frames gif clear_gif
 
 # Clean build artifacts (but keep the build directories)
 clear:
 	rm -f $(BUILD_DIR)/*.o $(TARGET)
 	rm -f $(BUILD_DIR_BIN)/*.s
-
-clear_gif:
-	rm -f $(FRAMES_DIR)/*.ppm
 
 # Phony targets (prevent conflicts with actual filenames)
 .PHONY: all tags run clear 
